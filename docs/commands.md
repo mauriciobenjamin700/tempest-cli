@@ -45,7 +45,9 @@ O `fix` faz quatro passadas:
    não usados, normaliza aspas.
 2. `ruff format` — indentação, comprimento de linha, linhas em branco.
 3. Encurta as linhas longas que o formatador não quebra, quando dá para
-   fazer isso sem mudar o programa: comentários e strings (veja abaixo).
+   fazer isso sem mudar o programa: comentários, strings e docstrings
+   (veja abaixo). Na mesma passada, põe o `-> None` que falta num
+   `__init__` (ANN204).
 4. `ruff check` — o relatório do que sobrou, já sobre o arquivo final.
 
 O código de saída é o da última passada: sobrou violação, o `fix` sai
@@ -103,7 +105,7 @@ Dois desses casos têm uma única resposta certa, e o `fix` aplica:
 ```
 
 ```text
-shortened 1 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts):
+shortened 1 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts, docstrings wrapped by word):
   mod.py:2 [comment+string]
 ```
 
@@ -117,8 +119,82 @@ shortened 1 long line(s) ruff format cannot break (comments wrapped, strings spl
 
 Fica de fora, de propósito: comentário de ferramenta (`noqa`,
 `type: ignore`, `fmt:`, `pragma`…), que precisa ficar na linha que
-governa; f-string e string com três aspas; e palavra mais longa que uma
-linha (URL, por exemplo).
+governa; f-string e string com três aspas que não é docstring; e
+palavra mais longa que uma linha (URL, por exemplo).
+
+#### Docstring longa
+
+O `ruff format` não quebra texto de docstring, e docstring não pode virar
+pedaços concatenados (o Python só aceita **um** literal como docstring).
+Mas o texto dela pode ser quebrado num espaço, e o `fix` faz isso — por
+palavra, com a indentação do estilo Google:
+
+- a primeira linha de uma entrada de `Args:`, `Attributes:`, `Raises:`,
+  `Returns:` ou `Yields:` continua **um nível (4 espaços) mais fundo**, e
+  a cabeça `nome (tipo):` nunca é partida;
+- linha de parágrafo continua na mesma indentação; item de lista
+  continua embaixo do texto do item;
+- `` `código inline` `` não é partido no meio.
+
+```python
+# antes (line-length = 79)
+    def __init__(self, repository: object):
+        """
+        Inicializa o serviço com o repositório de favoritos de rotas de motorista.
+
+        Args:
+            repository (DriverRouteFavoriteRepository): O repositório de favoritos de rotas de motorista
+        """
+
+# depois do fix
+    def __init__(self, repository: object) -> None:
+        """
+        Inicializa o serviço com o repositório de favoritos de rotas de
+        motorista.
+
+        Args:
+            repository (DriverRouteFavoriteRepository): O repositório de
+                favoritos de rotas de motorista
+        """
+```
+
+```text
+added `-> None` to 1 `__init__` method(s) (ANN204, safe for `__init__` alone):
+  service.py:2
+shortened 2 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts, docstrings wrapped by word):
+  service.py:4 [docstring]
+  service.py:7 [docstring]
+```
+
+Só a **docstring** — a primeira expressão de módulo, classe ou função,
+achada pela AST — é quebrada. Outra string com três aspas (SQL,
+template) é dado do programa e fica como está. A prova é a mesma: a AST
+de tudo que não é docstring tem de sair idêntica, e cada docstring tem
+de manter as mesmas palavras na mesma ordem. Rodar o `fix` de novo não
+muda nada.
+
+Fica de fora, e o motivo sai no relatório:
+
+- **código**: doctest (`>>>`, `...`), bloco cercado (```` ``` ````),
+  bloco literal depois de `::`, seção `Example:`/`Examples:` e bloco
+  indentado embaixo de um parágrafo ou de um cabeçalho que não é de
+  prosa (`Uso:`), que pode ser exemplo;
+- **marcação**: linha de tabela (`|`), linha de régua (`---`), título
+  Markdown, diretiva reST;
+- **palavra mais longa que a linha** (URL, nome comprido);
+- **o resumo** (`"""Resumo...`), quando o projeto liga D205, D400 ou D415
+  — essas regras querem o resumo numa linha só. Sem nenhuma delas, o
+  resumo também é quebrado por palavra; docstring de uma linha só ganha
+  as aspas de fechamento na linha de baixo.
+
+!!! note "`__init__` sem `-> None` também sai consertado"
+    O ruff marca como unsafe todo fix do ANN204, então sem `--unsafe` o
+    `def __init__(self, x: int):` ficava para trás. Para `__init__` o fix
+    não erra: o Python levanta `TypeError` se o `__init__` devolver
+    qualquer coisa além de `None`. O `fix` aplica **só** esse — o
+    `-> None` do `__init__`, a edição que o próprio ruff propõe — e
+    deixa os outros ANN204 (`__str__`, `__len__`…) e todo o resto de
+    unsafe para o `--unsafe`. Só acontece quando o projeto liga o ANN204.
 
 #### O que sobra
 
@@ -140,6 +216,7 @@ O rótulo entre colchetes diz o que está no ponto onde a linha estoura:
 | `dotted-name` | nome pontuado (`modulo.CONSTANTE`) | alias, tabela/constante, indentação menor |
 | `name` | um nome sozinho longo demais | renomear ou indentar menos |
 | `string` | string que o `fix` não pôde partir (f-string, três aspas, palavra longa) | partir à mão em pedaços concatenados |
+| `docstring` | linha de docstring que o `fix` não quebrou; o motivo vem junto (código, marcação, palavra longa, resumo) | encurtar o código ou a palavra, ou reescrever a linha |
 | `comment` | comentário que o `fix` não pôde quebrar (pragma, palavra longa) | quebrar à mão ou levar para a docstring |
 | `expression` | qualquer outra coisa | extrair variável ou indentar menos |
 

@@ -45,7 +45,9 @@ tempest-cli fix --unsafe       # also ruff's risky autofixes
    ones, normalizes quotes.
 2. `ruff format` — indentation, line length, blank lines.
 3. Shortens the long lines the formatter cannot break, when that can be
-   done without changing the program: comments and strings (see below).
+   done without changing the program: comments, strings and docstrings
+   (see below). The same pass adds the `-> None` an `__init__` is
+   missing (ANN204).
 4. `ruff check` — the report of what is left, on the final file.
 
 The exit code is the last pass's: anything left, `fix` exits with an
@@ -104,7 +106,7 @@ Two of these cases have a single right answer, and `fix` applies it:
 ```
 
 ```text
-shortened 1 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts):
+shortened 1 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts, docstrings wrapped by word):
   mod.py:2 [comment+string]
 ```
 
@@ -117,7 +119,82 @@ shortened 1 long line(s) ruff format cannot break (comments wrapped, strings spl
 
 Left out on purpose: tool comments (`noqa`, `type: ignore`, `fmt:`,
 `pragma`…), which must stay on the line they govern; f-strings and
-triple-quoted strings; and a word longer than a line (a URL, say).
+triple-quoted strings that are not docstrings; and a word longer than a
+line (a URL, say).
+
+#### Long docstrings
+
+`ruff format` does not reflow docstring text, and a docstring cannot
+become concatenated parts (Python only takes **one** literal as the
+docstring). Its text can be broken at a space, though, and `fix` does
+that — by word, with Google-style indentation:
+
+- the first line of an entry under `Args:`, `Attributes:`, `Raises:`,
+  `Returns:` or `Yields:` continues **one level (4 spaces) deeper**, and
+  the `name (type):` head is never split;
+- a paragraph line continues at the same indentation; a list item
+  continues under the item's text;
+- `` `inline code` `` is never broken in the middle.
+
+```python
+# before (line-length = 79)
+    def __init__(self, repository: object):
+        """
+        Inicializa o serviço com o repositório de favoritos de rotas de motorista.
+
+        Args:
+            repository (DriverRouteFavoriteRepository): O repositório de favoritos de rotas de motorista
+        """
+
+# after fix
+    def __init__(self, repository: object) -> None:
+        """
+        Inicializa o serviço com o repositório de favoritos de rotas de
+        motorista.
+
+        Args:
+            repository (DriverRouteFavoriteRepository): O repositório de
+                favoritos de rotas de motorista
+        """
+```
+
+```text
+added `-> None` to 1 `__init__` method(s) (ANN204, safe for `__init__` alone):
+  service.py:2
+shortened 2 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts, docstrings wrapped by word):
+  service.py:4 [docstring]
+  service.py:7 [docstring]
+```
+
+Only the **docstring** — the first expression of a module, class or
+function, found through the AST — is wrapped. Any other triple-quoted
+string (SQL, a template) is program data and stays as it is. The proof
+is the same: the AST of everything that is not a docstring must come
+out identical, and each docstring must keep the same words in the same
+order. Running `fix` again changes nothing.
+
+Left out, with the reason in the report:
+
+- **code**: a doctest (`>>>`, `...`), a fenced block (```` ``` ````), a
+  literal block after `::`, an `Example:`/`Examples:` section, and an
+  indented block under a paragraph or under a header that is not a prose
+  section (`Usage:`), which may be an example;
+- **markup**: a table row (`|`), a rule line (`---`), a Markdown heading,
+  a reST directive;
+- **a word longer than the line** (a URL, a long name);
+- **the summary** (`"""Summary...`), when the project enables D205, D400
+  or D415 — those rules want the summary on one line. With none of them,
+  the summary is wrapped by word too; a one-line docstring gets its
+  closing quotes on the next line.
+
+!!! note "An `__init__` without `-> None` gets fixed too"
+    Ruff marks every ANN204 fix unsafe, so without `--unsafe`
+    `def __init__(self, x: int):` was left behind. For `__init__` the fix
+    cannot be wrong: Python raises `TypeError` when `__init__` returns
+    anything but `None`. `fix` applies **only** that one — the `-> None`
+    of `__init__`, the very edit ruff proposes — and leaves the other
+    ANN204 fixes (`__str__`, `__len__`…) and every other unsafe fix to
+    `--unsafe`. It only happens when the project enables ANN204.
 
 #### What is left
 
@@ -139,6 +216,7 @@ The bracketed label says what sits where the line crosses the limit:
 | `dotted-name` | a dotted name (`module.CONSTANT`) | an alias, a table/constant, less indentation |
 | `name` | one name that is too long on its own | rename it or indent less |
 | `string` | a string `fix` could not split (f-string, triple quotes, long word) | split it by hand into concatenated parts |
+| `docstring` | a docstring line `fix` did not wrap; the reason comes with it (code, markup, long word, summary) | shorten the code or the word, or reword the line |
 | `comment` | a comment `fix` could not wrap (pragma, long word) | wrap it by hand or move it into the docstring |
 | `expression` | anything else | extract a variable or indent less |
 

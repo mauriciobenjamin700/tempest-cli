@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`fix` wraps long docstring lines by word.** `ruff format` never
+  reflows docstring text, so a long `Args:` entry or paragraph survived
+  every `fix`. Now each long line of a docstring (found through the AST —
+  never another triple-quoted string) is broken at a space with Google
+  indentation: an entry's continuation goes one level (4 spaces) deeper,
+  a paragraph keeps its indentation, a list item continues under its
+  text, and the `name (type):` head and inline code are never split. The
+  edit is kept only when every non-docstring node is identical and each
+  docstring keeps its words in order; a second run changes nothing. Code
+  (doctest, fenced or `::` block, `Example:` section, indented block),
+  markup (table, rule, heading), a word longer than the line, and — when
+  the project enables D205, D400 or D415 — the summary are left alone.
+- **`fix` adds the `-> None` an `__init__` is missing (ANN204) without
+  `--unsafe`.** Ruff marks every ANN204 fix unsafe; for `__init__` it
+  cannot be wrong, since Python rejects any other return value. Only that
+  edit is applied, from ruff's own report; the other ANN204 fixes and
+  every other unsafe fix stay behind `--unsafe`.
+
+### Changed
+
+- **A docstring line `fix` cannot wrap is reported as `[docstring]` with
+  the reason** (code, markup, long word, summary), instead of `[string]`
+  with the advice to split it into concatenated parts — which a
+  docstring cannot be.
+
 ## [0.7.0] — 2026-10-24
 
 ### Added
