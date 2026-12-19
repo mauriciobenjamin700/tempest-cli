@@ -58,7 +58,7 @@ from tempest_cli.pr_prompt import generate_pr_prompt as generate_pr_prompt
 from tempest_cli.steps import CheckStep as CheckStep
 from tempest_cli.steps import StepOptions as StepOptions
 
-__version__: str = "0.7.0"
+__version__: str = "0.8.0"
 """Installed package version."""
 
 __all__: list[str] = [
