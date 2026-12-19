@@ -23,10 +23,14 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
 
+from tempest_cli.docstrings import wrap_docstring_line
+
 LINE_TOO_LONG = "E501"
 """Ruff code of the line-length rule this module reclassifies."""
 
-OverflowKind = Literal["dotted-name", "name", "string", "comment", "expression"]
+OverflowKind = Literal[
+    "dotted-name", "name", "string", "docstring", "comment", "expression"
+]
 """What sits at the column where a residual long line crosses the limit."""
 
 STRING_TOKENS: frozenset[str] = frozenset(
@@ -63,6 +67,11 @@ ADVICE: Mapping[OverflowKind, str] = {
         "longer than a line). Break it into implicitly concatenated parts "
         "inside parentheses."
     ),
+    "docstring": (
+        "ruff format does not wrap docstrings, and fix left this line alone: "
+        "{reason}. Edit it by hand: shorten the code or the long word, or "
+        "reword the line."
+    ),
     "comment": (
         "ruff format does not wrap comments, and fix could not wrap this one "
         "safely (a tool pragma, or a word longer than a line). Wrap it by "
@@ -86,12 +95,15 @@ class LongLine:
         kind (OverflowKind): What sits at the overflow column.
         token (str): The overflowing token — the whole dotted chain for a
             dotted name — or an empty string when there is none to show.
+        reason (str): For a docstring line, why ``fix`` did not wrap it;
+            empty otherwise.
     """
 
     path: str
     row: int
     kind: OverflowKind
     token: str
+    reason: str = ""
 
 
 @dataclass(frozen=True)
@@ -183,7 +195,7 @@ def classify_overflow(
         return "expression", ""
     for token in tokens:
         if tokenize.tok_name[token.type] in STRING_TOKENS and (
-            token.start[0] < row <= token.end[0]
+            token.start[0] <= row <= token.end[0] != token.start[0]
         ):
             return "string", token.string.splitlines()[0]
     line = [token for token in tokens if token.start[0] == row == token.end[0]]
@@ -241,15 +253,18 @@ def parse_report(report: str) -> list[Mapping[str, Any]] | None:
     return [entry for entry in diagnostics if isinstance(entry, Mapping)]
 
 
-def collect_residuals(report: str) -> Residuals | None:
+def collect_residuals(report: str, *, wrap_summary: bool = True) -> Residuals | None:
     """Parse ``ruff check --output-format json`` into :class:`Residuals`.
 
     Each E501 file is read once, as the formatter left it, to classify
     the overflowing token; a file that cannot be read is classified as
-    ``expression``.
+    ``expression``. A string that is a docstring is classified as
+    ``docstring``, with the reason the wrap refused it.
 
     Args:
         report (str): ruff's JSON report.
+        wrap_summary (bool): Whether the wrap was allowed to break a
+            docstring's summary line, so a refusal names the right reason.
 
     Returns:
         Residuals | None: The split, or ``None`` when ``report`` is not
@@ -280,7 +295,17 @@ def collect_residuals(report: str) -> Residuals | None:
             if source is not None
             else ("expression", "")
         )
-        long_lines.append(LongLine(path=path, row=row, kind=kind, token=token))
+        reason = ""
+        if kind == "string" and source is not None:
+            wrap = wrap_docstring_line(
+                source, row, column - 1, wrap_summary=wrap_summary
+            )
+            if wrap is not None:
+                kind, reason = "docstring", wrap.reason
+                token = source.splitlines()[row - 1].strip()
+        long_lines.append(
+            LongLine(path=path, row=row, kind=kind, token=token, reason=reason)
+        )
     return Residuals(
         long_lines=long_lines,
         manual=counts["none"],
@@ -332,7 +357,12 @@ def render_residuals(residuals: Residuals) -> str:
                 f"  {display_path(long_line.path)}:{long_line.row} "
                 f"[{long_line.kind}]{shown}"
             )
-            lines.append(f"    {ADVICE[long_line.kind]}")
+            advice = ADVICE[long_line.kind]
+            if long_line.kind == "docstring":
+                advice = advice.format(
+                    reason=long_line.reason or "it could not be proven safe"
+                )
+            lines.append(f"    {advice}")
     parts = [f"{residuals.manual} with no autofix (edit by hand)"]
     if residuals.unsafe:
         parts.append(f"{residuals.unsafe} fixable with `fix --unsafe`")

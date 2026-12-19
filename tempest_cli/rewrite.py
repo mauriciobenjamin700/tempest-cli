@@ -8,17 +8,20 @@ it once written:
   its own lines above the code it annotates;
 - **string literals** are split at their spaces into implicitly
   concatenated parts inside parentheses, which Python joins back into
-  the very same value.
+  the very same value;
+- **docstring lines** are wrapped by word, with the indentation Google
+  style expects (see :mod:`tempest_cli.docstrings`).
 
 Everything else — a dotted name, a single long name, an expression —
 needs a decision (an alias, a table, a rename), and splitting it by hand
 is undone by the next ``ruff format``, so it is left to the explanation.
 
 Every rewrite is proven before it is written: the file is parsed before
-and after, and the edit is kept only when both ASTs are identical.
-Comments do not reach the AST and implicit concatenation is folded into
-one constant by the parser, so a correct rewrite always passes; anything
-else — an escape sequence cut in half, a comment pushed into a
+and after, and the edit is kept only when both ASTs are identical once
+each docstring is reduced to its words. Comments do not reach the AST,
+implicit concatenation is folded into one constant by the parser and a
+wrapped docstring keeps its words, so a correct rewrite always passes;
+anything else — an escape sequence cut in half, a comment pushed into a
 backslash continuation — fails the check and the line is left as it
 was.
 
@@ -38,9 +41,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from tempest_cli.docstrings import normalized_dump, wrap_docstring_line
 from tempest_cli.residuals import LINE_TOO_LONG, display_path, parse_report
 
-RewriteKind = Literal["comment", "string"]
+RewriteKind = Literal["comment", "string", "docstring"]
 """What a rewrite changed on a long line."""
 
 PRAGMA = re.compile(
@@ -77,21 +81,17 @@ class Rewrite:
     kinds: tuple[RewriteKind, ...]
 
 
-def _same_program(before: ast.Module, source: str) -> bool:
-    """Tell whether ``source`` parses to the same AST as ``before``.
+def _same_program(before: str, source: str) -> bool:
+    """Tell whether ``source`` parses to the same program as ``before``.
 
     Args:
-        before (ast.Module): The original file's AST.
+        before (str): :func:`normalized_dump` of the original file.
         source (str): The rewritten file.
 
     Returns:
-        bool: True when ``source`` parses and its AST dump matches.
+        bool: True when ``source`` parses and its normalized dump matches.
     """
-    try:
-        after = ast.parse(source)
-    except (SyntaxError, ValueError):
-        return False
-    return ast.dump(after) == ast.dump(before)
+    return normalized_dump(source) == before
 
 
 def _indent_of(line: str) -> str:
@@ -301,6 +301,8 @@ def _candidates(
 def rewrite_source(
     source: str,
     targets: Sequence[tuple[int, int]],
+    *,
+    wrap_summary: bool = True,
 ) -> tuple[str, list[tuple[int, tuple[RewriteKind, ...]]]]:
     """Shorten the given long lines of one file where that is safe.
 
@@ -308,6 +310,8 @@ def rewrite_source(
         source (str): The whole file.
         targets (Sequence[tuple[int, int]]): ``(row, limit)`` per long
             line — the 1-based row and the line length it must fit in.
+        wrap_summary (bool): Whether a docstring's summary line may be
+            wrapped onto two lines.
 
     Returns:
         tuple[str, list[tuple[int, tuple[RewriteKind, ...]]]]: The new
@@ -315,10 +319,11 @@ def rewrite_source(
         rewritten, with what changed on each.
     """
     try:
-        original = ast.parse(source)
+        ast.parse(source)
         tokens = list(tokenize.generate_tokens(io.StringIO(source).readline))
     except (SyntaxError, ValueError, tokenize.TokenError):
         return source, []
+    original = normalized_dump(source) or ""
     nested = _nested_in_fstring(tokens)
     newline = "\r\n" if "\r\n" in source else "\n"
     lines = source.splitlines(keepends=True)
@@ -327,6 +332,14 @@ def rewrite_source(
         if not 1 <= row <= len(lines) or limit <= 0:
             continue
         if row <= 2 and ENCODING_COOKIE.search(lines[row - 1]):
+            continue
+        wrapped = wrap_docstring_line(
+            "".join(lines), row, limit, wrap_summary=wrap_summary
+        )
+        if wrapped is not None:
+            if wrapped.source is not None:
+                lines = wrapped.source.splitlines(keepends=True)
+                done.append((row, ("docstring",)))
             continue
         raw = lines[row - 1]
         ending = raw[len(raw.rstrip("\r\n")) :]
@@ -346,7 +359,7 @@ def rewrite_source(
     return "".join(lines), sorted(done)
 
 
-def rewrite_long_lines(report: str) -> list[Rewrite]:
+def rewrite_long_lines(report: str, *, wrap_summary: bool = True) -> list[Rewrite]:
     """Shorten, in place, every long line a ruff JSON report names.
 
     Files are read and written as UTF-8 with their line endings kept; a
@@ -355,6 +368,8 @@ def rewrite_long_lines(report: str) -> list[Rewrite]:
     Args:
         report (str): ``ruff check --output-format json`` of the target,
             taken after ``ruff format``.
+        wrap_summary (bool): Whether a docstring's summary line may be
+            wrapped onto two lines.
 
     Returns:
         list[Rewrite]: The lines rewritten, by file and row.
@@ -376,7 +391,7 @@ def rewrite_long_lines(report: str) -> list[Rewrite]:
                 source = handle.read()
         except (OSError, UnicodeDecodeError):
             continue
-        new_source, done = rewrite_source(source, rows)
+        new_source, done = rewrite_source(source, rows, wrap_summary=wrap_summary)
         if not done:
             continue
         with file.open("w", encoding="utf-8", newline="") as handle:
@@ -399,7 +414,8 @@ def render_rewrites(rewrites: Sequence[Rewrite]) -> str:
         return ""
     lines = [
         f"shortened {len(rewrites)} long line(s) ruff format cannot break "
-        "(comments wrapped, strings split into concatenated parts):"
+        "(comments wrapped, strings split into concatenated parts, "
+        "docstrings wrapped by word):"
     ]
     lines.extend(
         f"  {display_path(item.path)}:{item.row} [{'+'.join(item.kinds)}]"

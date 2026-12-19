@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -12,8 +13,9 @@ from typing import Literal
 
 import typer
 
-from tempest_cli import residuals, rewrite
+from tempest_cli import init_return, residuals, rewrite
 from tempest_cli.config import TempestConfig
+from tempest_cli.docstrings import PYDOCSTYLE_ONE_LINE_SUMMARY
 from tempest_cli.steps import CheckStep, StepOptions
 
 SHIM_PROBE_TIMEOUT_SECONDS = 20.0
@@ -289,6 +291,32 @@ def _capture(executable: str, args: list[str]) -> str | None:
     return completed.stdout
 
 
+ENABLED_RULES = re.compile(r"^linter\.rules\.enabled = \[(.*?)^\]", re.M | re.S)
+"""The list of enabled rules in ``ruff check --show-settings`` output."""
+
+
+def _summary_may_wrap(target: str) -> bool:
+    """Tell whether a docstring summary may be wrapped onto two lines.
+
+    It may unless the project enables a pydocstyle rule that wants the
+    summary on one line (:data:`PYDOCSTYLE_ONE_LINE_SUMMARY`), read from
+    ``ruff check --show-settings``. When the settings cannot be read the
+    summary is left alone.
+
+    Args:
+        target (str): The path passed verbatim to ruff.
+
+    Returns:
+        bool: True when no enabled rule forbids a two-line summary.
+    """
+    settings = _capture("ruff", ["check", "--show-settings", target])
+    match = ENABLED_RULES.search(settings or "")
+    if match is None:
+        return False
+    enabled = set(re.findall(r"\(([A-Z]+[0-9]+)\)", match.group(1)))
+    return not enabled & PYDOCSTYLE_ONE_LINE_SUMMARY
+
+
 def run_ruff_fix(
     target: str,
     *,
@@ -308,12 +336,19 @@ def run_ruff_fix(
        formatter may still resolve.
     2. ``ruff format <target>`` — normalize indentation, line length,
        blank lines and trailing newlines.
-    3. Long lines the formatter cannot break, shortened where that is
-       safe (see :mod:`tempest_cli.rewrite`): ruff's JSON report is read,
-       comments past the limit are wrapped and string literals are split
-       into implicitly concatenated parts, each edit kept only when the
-       file's AST is unchanged. The files touched go through ``ruff
-       format`` once more.
+    3. ruff's JSON report is read and two safe edits ruff itself will
+       not make are applied. Without ``unsafe``, ``__init__`` methods
+       missing a return annotation get ``-> None`` (ruff's ANN204 fix,
+       unsafe in general and always right for ``__init__``; see
+       :mod:`tempest_cli.init_return`). Long lines the formatter cannot
+       break are shortened where that is safe (see
+       :mod:`tempest_cli.rewrite`): comments past the limit are wrapped,
+       string literals are split into implicitly concatenated parts and
+       docstring lines are wrapped by word, each edit kept only when the
+       file's AST is unchanged (a docstring keeping its words). The
+       summary line of a docstring is wrapped only when the project
+       enables none of D205, D400 and D415. The files touched go through
+       ``ruff format`` once more.
     4. ``ruff check <target>`` — the report of what is left, and the exit
        code of the command.
 
@@ -349,16 +384,39 @@ def run_ruff_fix(
     format_code = _execute("ruff", ["format", target])
     report_args = ["check", *ann_args, "--output-format", "json", "--exit-zero"]
     long_lines = _capture("ruff", [*report_args, target])
-    shortened = rewrite.rewrite_long_lines(long_lines) if long_lines else []
+    annotated = (
+        init_return.annotate_init_returns(long_lines)
+        if long_lines and not unsafe
+        else []
+    )
+    has_long = any(
+        diagnostic.get("code") == residuals.LINE_TOO_LONG
+        for diagnostic in residuals.parse_report(long_lines or "") or []
+    )
+    wrap_summary = _summary_may_wrap(target) if has_long else False
+    shortened = (
+        rewrite.rewrite_long_lines(long_lines or "", wrap_summary=wrap_summary)
+        if has_long
+        else []
+    )
+    if annotated:
+        typer.echo(init_return.render_init_annotations(annotated), err=True, nl=False)
     if shortened:
         typer.echo(rewrite.render_rewrites(shortened), err=True, nl=False)
-        touched = sorted({item.path for item in shortened})
+    touched = sorted(
+        {item.path for item in annotated} | {item.path for item in shortened}
+    )
+    if touched:
         reformat_code = _execute("ruff", ["format", "--force-exclude", *touched])
         format_code = format_code or reformat_code
     check_code = _execute("ruff", ["check", *ann_args, target])
     if check_code:
         report = _capture("ruff", [*report_args, target])
-        found = residuals.collect_residuals(report) if report is not None else None
+        found = (
+            residuals.collect_residuals(report, wrap_summary=wrap_summary)
+            if report is not None
+            else None
+        )
         if found is not None:
             typer.echo(residuals.render_residuals(found), err=True, nl=False)
     return check_code or format_code

@@ -38,7 +38,7 @@ remembered to pass.
 | Command | Runs |
 | --- | --- |
 | `tempest-cli lint` | `ruff check` |
-| `tempest-cli fix` | `ruff check --fix-only`, `ruff format`, wraps long comments and splits long strings the formatter leaves alone, then a final `ruff check` that explains what is left (`--unsafe` for the risky autofixes) |
+| `tempest-cli fix` | `ruff check --fix-only`, `ruff format`, wraps long comments, splits long strings and wraps long docstring lines by word (Google indentation) where the formatter leaves them, adds the `-> None` an `__init__` is missing, then a final `ruff check` that explains what is left (`--unsafe` for the risky autofixes) |
 | `tempest-cli format` | `ruff format` (writes) |
 | `tempest-cli fmt-check` | `ruff format --check` (read-only) |
 | `tempest-cli type` | `mypy` |
