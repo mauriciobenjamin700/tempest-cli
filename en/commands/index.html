@@ -1,0 +1,1654 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Quality gate for any Python project — ruff, mypy and pytest behind one command, with a typing-strictness dial read from pyproject.toml.">
+      
+      
+      
+        <link rel="canonical" href="https://mauriciobenjamin700.github.io/tempest-cli/en/commands/">
+      
+      
+        <link rel="prev" href="../installation/">
+      
+      
+        <link rel="next" href="../configuration/">
+      
+      
+        
+          <link rel="alternate" href="../../commands/" hreflang="pt">
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Commands - tempest-cli</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#commands" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="tempest-cli" class="md-header__button md-logo" aria-label="tempest-cli" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            tempest-cli
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Commands
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Switch to system preference"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to system preference" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../commands/" hreflang="pt" class="md-select__link">
+              Português (BR)
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English (US)
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/mauriciobenjamin700/tempest-cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-cli
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../installation/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Installation
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Commands
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../configuration/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Typing strictness
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../rules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Tuning the rules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../pr-prompt/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  PR descriptions
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../library/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Use as a library
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../changelog/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Changelog
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="tempest-cli" class="md-nav__button md-logo" aria-label="tempest-cli" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    tempest-cli
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/mauriciobenjamin700/tempest-cli" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    mauriciobenjamin700/tempest-cli
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-full-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The full gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixing-what-can-be-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixing what can be fixed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixing what can be fixed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-e501-ruff-format-cannot-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An E501 ruff format cannot fix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An E501 ruff format cannot fix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-fix-shortens-on-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What fix shortens on its own
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#long-docstrings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long docstrings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-left" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is left
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One at a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-suite-in-parallel-the-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The suite in parallel (the default)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The suite in parallel (the default)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-pytest-xdist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without pytest-xdist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-test-that-fails-only-in-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A test that fails only in parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each returns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Typing strictness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tuning the rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pr-prompt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PR descriptions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Use as a library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-full-gate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The full gate
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fixing-what-can-be-fixed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fixing what can be fixed
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Fixing what can be fixed">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#an-e501-ruff-format-cannot-fix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An E501 ruff format cannot fix
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An E501 ruff format cannot fix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-fix-shortens-on-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What fix shortens on its own
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#long-docstrings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Long docstrings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-left" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is left
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-at-a-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One at a time
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-suite-in-parallel-the-default" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The suite in parallel (the default)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The suite in parallel (the default)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#without-pytest-xdist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Without pytest-xdist
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-test-that-fails-only-in-parallel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A test that fails only in parallel
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-returns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each returns
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recap
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+    <a href="https://github.com/mauriciobenjamin700/tempest-cli/edit/main/docs/commands.en.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.71 7.04c.39-.39.39-1.04 0-1.41l-2.34-2.34c-.37-.39-1.02-.39-1.41 0l-1.84 1.83 3.75 3.75M3 17.25V21h3.75L17.81 9.93l-3.75-3.75z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="commands">Commands<a class="headerlink" href="#commands" title="Permanent link">&para;</a></h1>
+<p>Eight commands. All take an optional path and return the underlying
+tool's exit code.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lint</code></td>
+<td><code>ruff check</code></td>
+</tr>
+<tr>
+<td><code>fix</code></td>
+<td><code>ruff check --fix-only</code>, <code>ruff format</code>, shortens long comments/strings, then a final <code>ruff check</code> explaining what is left</td>
+</tr>
+<tr>
+<td><code>format</code></td>
+<td><code>ruff format</code> (writes)</td>
+</tr>
+<tr>
+<td><code>fmt-check</code></td>
+<td><code>ruff format --check</code> (read-only)</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td><code>mypy</code></td>
+</tr>
+<tr>
+<td><code>test</code></td>
+<td><code>pytest</code></td>
+</tr>
+<tr>
+<td><code>check</code></td>
+<td>the four above, in order, stopping at the first failure (a CLI that mounts the gate can <a href="../library/#adding-steps-to-check">add steps</a> between <code>mypy</code> and <code>pytest</code>, and <code>--rule</code> / <code>--strict</code> <a href="../library/#options-for-the-step-rule-and-strict">go to those steps</a>)</td>
+</tr>
+<tr>
+<td><code>pr-prompt</code></td>
+<td>builds the PR-description prompt — <a href="../pr-prompt/">its own page</a></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title"><code>tc</code> is the short form</p>
+<p>The package installs <code>tempest-cli</code> and <code>tc</code> pointing at the same
+program. The examples use the long name; <code>tc check</code>, <code>tc fix</code> and
+<code>tc type -s strict</code> work exactly the same.</p>
+</div>
+<h2 id="the-full-gate">The full gate<a class="headerlink" href="#the-full-gate" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>tempest-cli<span class="w"> </span>check<span class="w">              </span><span class="c1"># the whole project</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>tempest-cli<span class="w"> </span>check<span class="w"> </span>src/<span class="w">         </span><span class="c1"># a single path</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>tempest-cli<span class="w"> </span>check<span class="w"> </span>-s<span class="w"> </span>strict<span class="w">    </span><span class="c1"># with raised typing strictness for this run</span>
+</code></pre></div>
+<p>The order is deliberate: <strong>lint → formatting → types → tests</strong>. What
+fails fastest and is cheapest to fix comes first, and the run stops at
+the first failure — there is no point running the whole suite when the
+imports are unsorted.</p>
+<h2 id="fixing-what-can-be-fixed">Fixing what can be fixed<a class="headerlink" href="#fixing-what-can-be-fixed" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>tempest-cli<span class="w"> </span>fix<span class="w">                </span><span class="c1"># safe autofixes + formatting</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>tempest-cli<span class="w"> </span>fix<span class="w"> </span>--unsafe<span class="w">       </span><span class="c1"># also ruff&#39;s risky autofixes</span>
+</code></pre></div>
+<p><code>fix</code> makes four passes:</p>
+<ol>
+<li><code>ruff check --fix-only</code> — sorts and dedupes imports, drops unused
+   ones, normalizes quotes.</li>
+<li><code>ruff format</code> — indentation, line length, blank lines.</li>
+<li>Shortens the long lines the formatter cannot break, when that can be
+   done without changing the program: comments, strings and docstrings
+   (see below). The same pass adds the <code>-&gt; None</code> an <code>__init__</code> is
+   missing (ANN204).</li>
+<li><code>ruff check</code> — the report of what is left, on the final file.</li>
+</ol>
+<p>The exit code is the last pass's: anything left, <code>fix</code> exits with an
+error and CI fails.</p>
+<div class="admonition warning">
+<p class="admonition-title"><code>--unsafe</code> can change behavior</p>
+<p>Ruff's "unsafe" autofixes are the ones that may alter semantics.
+They are off by default. Turned them on? Read the <code>git diff</code> before
+committing.</p>
+</div>
+<h3 id="an-e501-ruff-format-cannot-fix">An E501 <code>ruff format</code> cannot fix<a class="headerlink" href="#an-e501-ruff-format-cannot-fix" title="Permanent link">&para;</a></h3>
+<p>Sometimes <code>fix</code> ends like this, even with the right <code>line-length</code> in
+<code>pyproject.toml</code>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">AloController</span><span class="p">:</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>        <span class="k">match</span> <span class="n">kind</span><span class="p">:</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>            <span class="k">case</span> <span class="s2">&quot;waiting&quot;</span><span class="p">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>                <span class="n">user_template</span> <span class="o">=</span> <span class="n">notifications</span><span class="o">.</span><span class="n">NOTIFICATION_USER_BODY_ALO_STATUS_CHANGE_WAITING</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                <span class="k">return</span> <span class="n">user_template</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>        <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>E501 Line too long (94 &gt; 79)
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>  --&gt; controller.py:5:80
+</code></pre></div>
+<p>It is not a wrong setting — <code>fix</code> passes no <code>line-length</code> to ruff, the
+project's value already applies. It is a limit of the formatter: it
+<strong>never splits a dotted name</strong> (<code>a.b.C</code>), and the parentheses you put
+around it (<code>x = (\n    a.b.C\n)</code>) go away, because they do not make the
+line fit. 🤷</p>
+<h4 id="what-fix-shortens-on-its-own">What <code>fix</code> shortens on its own<a class="headerlink" href="#what-fix-shortens-on-its-own" title="Permanent link">&para;</a></h4>
+<p>Two of these cases have a single right answer, and <code>fix</code> applies it:</p>
+<ul>
+<li>a <strong>comment</strong> is wrapped at the limit; a trailing one moves above the
+  code it annotates;</li>
+<li>a <strong>string</strong> is split at its spaces into concatenated parts inside
+  parentheses — Python joins them back into the same value.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1"># before</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>    <span class="n">text</span> <span class="o">=</span> <span class="s2">&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa bbbbbbbbbbbbbbbb&quot;</span>  <span class="c1"># the text</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># after fix</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>    <span class="c1"># the text</span>
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">text</span> <span class="o">=</span> <span class="p">(</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>        <span class="s2">&quot;aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa &quot;</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>        <span class="s2">&quot;bbbbbbbbbbbbbbbb&quot;</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>    <span class="p">)</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>shortened 1 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts, docstrings wrapped by word):
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  mod.py:2 [comment+string]
+</code></pre></div>
+<div class="admonition check">
+<p class="admonition-title">Only what is proven equal goes in</p>
+<p>Before writing, <code>fix</code> compares the file's AST before and after.
+Comments never reach the AST and the parser folds concatenated
+strings into one constant, so a correct rewrite always passes.
+Anything else — a <code>\N{...}</code> cut in half, a comment pushed into a
+<code>\</code> continuation — changes the AST, and the line stays as it was.</p>
+</div>
+<p>Left out on purpose: tool comments (<code>noqa</code>, <code>type: ignore</code>, <code>fmt:</code>,
+<code>pragma</code>…), which must stay on the line they govern; f-strings and
+triple-quoted strings that are not docstrings; and a word longer than a
+line (a URL, say).</p>
+<h4 id="long-docstrings">Long docstrings<a class="headerlink" href="#long-docstrings" title="Permanent link">&para;</a></h4>
+<p><code>ruff format</code> does not reflow docstring text, and a docstring cannot
+become concatenated parts (Python only takes <strong>one</strong> literal as the
+docstring). Its text can be broken at a space, though, and <code>fix</code> does
+that — by word, with Google-style indentation:</p>
+<ul>
+<li>the first line of an entry under <code>Args:</code>, <code>Attributes:</code>, <code>Raises:</code>,
+  <code>Returns:</code> or <code>Yields:</code> continues <strong>one level (4 spaces) deeper</strong>, and
+  the <code>name (type):</code> head is never split;</li>
+<li>a paragraph line continues at the same indentation; a list item
+  continues under the item's text;</li>
+<li><code>`inline code`</code> is never broken in the middle.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># before (line-length = 79)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">repository</span><span class="p">:</span> <span class="nb">object</span><span class="p">):</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="sd">        Inicializa o serviço com o repositório de favoritos de rotas de motorista.</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="sd">        Args:</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="sd">            repository (DriverRouteFavoriteRepository): O repositório de favoritos de rotas de motorista</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="sd">        &quot;&quot;&quot;</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="c1"># after fix</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">repository</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13" href="#__codelineno-6-13"></a><span class="sd">        Inicializa o serviço com o repositório de favoritos de rotas de</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14" href="#__codelineno-6-14"></a><span class="sd">        motorista.</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15" href="#__codelineno-6-15"></a>
+<a id="__codelineno-6-16" name="__codelineno-6-16" href="#__codelineno-6-16"></a><span class="sd">        Args:</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17" href="#__codelineno-6-17"></a><span class="sd">            repository (DriverRouteFavoriteRepository): O repositório de</span>
+<a id="__codelineno-6-18" name="__codelineno-6-18" href="#__codelineno-6-18"></a><span class="sd">                favoritos de rotas de motorista</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19" href="#__codelineno-6-19"></a><span class="sd">        &quot;&quot;&quot;</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>added `-&gt; None` to 1 `__init__` method(s) (ANN204, safe for `__init__` alone):
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  service.py:2
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>shortened 2 long line(s) ruff format cannot break (comments wrapped, strings split into concatenated parts, docstrings wrapped by word):
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  service.py:4 [docstring]
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  service.py:7 [docstring]
+</code></pre></div>
+<p>Only the <strong>docstring</strong> — the first expression of a module, class or
+function, found through the AST — is wrapped. Any other triple-quoted
+string (SQL, a template) is program data and stays as it is. The proof
+is the same: the AST of everything that is not a docstring must come
+out identical, and each docstring must keep the same words in the same
+order. Running <code>fix</code> again changes nothing.</p>
+<p>Left out, with the reason in the report:</p>
+<ul>
+<li><strong>code</strong>: a doctest (<code>&gt;&gt;&gt;</code>, <code>...</code>), a fenced block (<code>```</code>), a
+  literal block after <code>::</code>, an <code>Example:</code>/<code>Examples:</code> section, and an
+  indented block under a paragraph or under a header that is not a prose
+  section (<code>Usage:</code>), which may be an example;</li>
+<li><strong>markup</strong>: a table row (<code>|</code>), a rule line (<code>---</code>), a Markdown heading,
+  a reST directive;</li>
+<li><strong>a word longer than the line</strong> (a URL, a long name);</li>
+<li><strong>the summary</strong> (<code>"""Summary...</code>), when the project enables D205, D400
+  or D415 — those rules want the summary on one line. With none of them,
+  the summary is wrapped by word too; a one-line docstring gets its
+  closing quotes on the next line.</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">An <code>__init__</code> without <code>-&gt; None</code> gets fixed too</p>
+<p>Ruff marks every ANN204 fix unsafe, so without <code>--unsafe</code>
+<code>def __init__(self, x: int):</code> was left behind. For <code>__init__</code> the fix
+cannot be wrong: Python raises <code>TypeError</code> when <code>__init__</code> returns
+anything but <code>None</code>. <code>fix</code> applies <strong>only</strong> that one — the <code>-&gt; None</code>
+of <code>__init__</code>, the very edit ruff proposes — and leaves the other
+ANN204 fixes (<code>__str__</code>, <code>__len__</code>…) and every other unsafe fix to
+<code>--unsafe</code>. It only happens when the project enables ANN204.</p>
+</div>
+<h4 id="what-is-left">What is left<a class="headerlink" href="#what-is-left" title="Permanent link">&para;</a></h4>
+<p>Dotted names, long names and expressions have no mechanical rewrite —
+and splitting them by hand is undone by the next <code>ruff format</code>. For
+those, <code>fix</code> explains each line right below ruff's report:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>1 line(s) still too long after ruff format — the line-length setting was applied; the formatter has nowhere to break these:
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  controller.py:5 [dotted-name] `notifications.NOTIFICATION_USER_BODY_ALO_STATUS_CHANGE_WAITING`
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>    ruff format never splits a dotted name, and drops parentheses that do not make the line fit. Shorten the expression: import or alias the attribute, move the choice into a table or constant, or lower the indentation.
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>1 residual violation(s): 1 with no autofix (edit by hand).
+</code></pre></div>
+<p>The bracketed label says what sits where the line crosses the limit:</p>
+<table>
+<thead>
+<tr>
+<th>Label</th>
+<th>What it is</th>
+<th>What resolves it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dotted-name</code></td>
+<td>a dotted name (<code>module.CONSTANT</code>)</td>
+<td>an alias, a table/constant, less indentation</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>one name that is too long on its own</td>
+<td>rename it or indent less</td>
+</tr>
+<tr>
+<td><code>string</code></td>
+<td>a string <code>fix</code> could not split (f-string, triple quotes, long word)</td>
+<td>split it by hand into concatenated parts</td>
+</tr>
+<tr>
+<td><code>docstring</code></td>
+<td>a docstring line <code>fix</code> did not wrap; the reason comes with it (code, markup, long word, summary)</td>
+<td>shorten the code or the word, or reword the line</td>
+</tr>
+<tr>
+<td><code>comment</code></td>
+<td>a comment <code>fix</code> could not wrap (pragma, long word)</td>
+<td>wrap it by hand or move it into the docstring</td>
+</tr>
+<tr>
+<td><code>expression</code></td>
+<td>anything else</td>
+<td>extract a variable or indent less</td>
+</tr>
+</tbody>
+</table>
+<p>The last line separates what has <strong>no autofix</strong> from what <code>fix --unsafe</code>
+would resolve — without it, <code>Found 5 errors</code> does not say whether
+another run is worth it.</p>
+<div class="admonition tip">
+<p class="admonition-title">Move the choice into a table</p>
+<p>In the example above, the indentation comes from the <code>match</code>.
+Replacing it with a module-level dictionary removes four levels and
+the line fits in exactly 79, without an alias:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">notifications</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">TEMPLATES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>    <span class="s2">&quot;waiting&quot;</span><span class="p">:</span> <span class="n">notifications</span><span class="o">.</span><span class="n">NOTIFICATION_USER_BODY_ALO_STATUS_CHANGE_WAITING</span><span class="p">,</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="p">}</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="k">class</span><span class="w"> </span><span class="nc">AloController</span><span class="p">:</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">template</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">kind</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>        <span class="k">return</span> <span class="n">TEMPLATES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">What about <code># noqa: E501</code>?</p>
+<p>It works, but hides the problem until the next refactor drops the
+<code>noqa</code> — which is exactly how this case showed up. Prefer changing
+the shape of the code.</p>
+</div>
+<h2 id="one-at-a-time">One at a time<a class="headerlink" href="#one-at-a-time" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>tempest-cli<span class="w"> </span>lint<span class="w"> </span>src/
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>tempest-cli<span class="w"> </span>fmt-check
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>tempest-cli<span class="w"> </span><span class="nb">type</span><span class="w"> </span>mypackage
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/unit
+</code></pre></div>
+<p><code>test</code> forwards the path to pytest as a filter; with no argument it runs
+the whole suite.</p>
+<h2 id="the-suite-in-parallel-the-default">The suite in parallel (the default)<a class="headerlink" href="#the-suite-in-parallel-the-default" title="Permanent link">&para;</a></h2>
+<p>A suite whose tests are already isolated (a database per test, no global
+state) pays the serial time and buys nothing for it. That is why <code>test</code>
+and <code>check</code> spread the suite across cores with
+<a href="https://pytest-xdist.readthedocs.io/">pytest-xdist</a> <strong>without being
+asked</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w">                     </span><span class="c1"># -n auto: one worker per core</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-w<span class="w"> </span><span class="m">4</span><span class="w">                </span><span class="c1"># four workers</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w"> </span>tests/unit<span class="w">          </span><span class="c1"># the target is still forwarded</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>tempest-cli<span class="w"> </span>check<span class="w">                    </span><span class="c1"># the full gate, with the test step in parallel</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--serial<span class="w">            </span><span class="c1"># a single process (for --lf / --ff, or a debugger)</span>
+</code></pre></div>
+<p>Underneath it becomes <code>pytest -n &lt;workers&gt; -p no:cacheprovider [target]</code>.
+<code>-p no:cacheprovider</code> is there because several workers writing
+<code>.pytest_cache</code> at once is a race that buys nothing — and that cache is
+what <code>--lf</code> / <code>--ff</code> read, so those two are a <code>--serial</code> affair.</p>
+<p>On a FastAPI service suite of 1136 tests (an in-memory SQLite database
+per test), on a 12-CPU machine: <strong>262 s</strong> serially, <strong>37.6 s</strong> with
+<code>-n auto</code> — same outcome, 1136 passed.</p>
+<p><code>--workers</code> (<code>-w</code>) takes what <code>pytest -n</code> takes: an integer, <code>auto</code> (the
+default) or <code>logical</code>. With <code>--serial</code> it is a usage error (exit 2)
+instead of being silently ignored.</p>
+<div class="admonition info">
+<p class="admonition-title"><code>auto</code> counts physical cores when <code>psutil</code> is installed</p>
+<p>pytest-xdist decides: with <code>psutil</code> importable, <code>auto</code> is the number of
+<strong>physical</strong> cores; without it, the number of logical CPUs. On a
+6-core, 12-thread machine with <code>psutil</code> in the environment, <code>auto</code>
+reported <code>created: 6/6 workers</code>. Want the 12 threads? <code>-w logical</code> or
+<code>-w 12</code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Why a flag, and not <code>tempest-cli test serial</code></p>
+<p><code>test</code> already takes a positional path. <code>test fast</code> keeps meaning "run
+pytest on the <code>fast/</code> folder" — a subcommand by that name would break
+anyone who has that folder.</p>
+</div>
+<h3 id="without-pytest-xdist">Without pytest-xdist<a class="headerlink" href="#without-pytest-xdist" title="Permanent link">&para;</a></h3>
+<p>Before running anything, the CLI asks <strong>the very interpreter that will
+run pytest</strong> whether it can import <code>xdist</code> — not the CLI's own
+interpreter, which under <code>uv tool install</code> or pipx lives in another
+environment. When it is missing, it depends on who asked for parallel:</p>
+<ul>
+<li>
+<p><strong>Nobody (the default):</strong> the suite runs serially, with a notice on
+  stderr naming what to install. <code>tempest-cli test</code> keeps working in a
+  project that never installed pytest-xdist — it is just slower.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="gp">$ </span>tempest-cli<span class="w"> </span><span class="nb">test</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="go">note: pytest-xdist is not installed in the environment pytest runs in (.venv/bin/pytest), so the suite runs serially. Install it with &#39;uv add --dev pytest-xdist&#39; — or a bundle that carries it, &#39;uv add --dev &quot;tempest-cli[tools]&quot;&#39; or &#39;uv add --dev &quot;tempest-fastapi-sdk[tests]&quot;&#39; — to run it in parallel.</span>
+</code></pre></div>
+</li>
+<li>
+<p><strong><code>--fast</code> by name:</strong> parallel becomes a requirement. The message names
+  what to install and the exit code is <strong>127</strong>, with nothing run:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="gp">$ </span>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--fast
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="go">error: --fast needs pytest-xdist, which is not installed in the environment pytest runs in (.venv/bin/pytest). Install it with &#39;uv add --dev pytest-xdist&#39; — or a bundle that carries it, &#39;uv add --dev &quot;tempest-cli[tools]&quot;&#39; or &#39;uv add --dev &quot;tempest-fastapi-sdk[tests]&quot;&#39; — and retry, or pass --serial to run the suite serially.</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="go">127</span>
+</code></pre></div>
+</li>
+</ul>
+<p>Under <code>check</code> the probe happens <strong>before</strong> the first step: with <code>--fast</code>
+there is no point waiting for lint and mypy to finish only to learn the
+tests will not run.</p>
+<h3 id="a-test-that-fails-only-in-parallel">A test that fails only in parallel<a class="headerlink" href="#a-test-that-fails-only-in-parallel" title="Permanent link">&para;</a></h3>
+<p>Parallelism exposes tests that depend on order or on an idle machine: two
+tests writing the same file, the same port, a module-level global, a
+fixed <code>sleep</code> waiting for something that takes longer with every core
+busy. Before treating the failure as a regression, run the test <strong>alone
+and serially</strong>:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>tempest-cli<span class="w"> </span><span class="nb">test</span><span class="w"> </span>--serial<span class="w"> </span><span class="s2">&quot;tests/test_scheduler.py::test_lease_expires&quot;</span>
+</code></pre></div>
+<ul>
+<li><strong>Passes alone</strong>: the defect is the test's isolation, not the change
+  under review. Fix the test (a file under <code>tmp_path</code>, a free port, wait
+  on a condition instead of <code>sleep</code>).</li>
+<li><strong>Fails alone too</strong>: it is a real regression.</li>
+</ul>
+<h2 id="what-each-returns">What each returns<a class="headerlink" href="#what-each-returns" title="Permanent link">&para;</a></h2>
+<p>The exit code is the tool's own, untranslated:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>tempest-cli<span class="w"> </span>lint<span class="p">;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">&quot;exited </span><span class="nv">$?</span><span class="s2">&quot;</span>
+</code></pre></div>
+<p>There is exactly one code of its own: <strong>127</strong>, when the tool is in none
+of the places the CLI looks — the run's environment, <code>PATH</code>, <code>uv run
+--with</code> — and the message then names what was missing and how to install
+it. The lookup order is in
+<a href="../installation/#where-ruff-mypy-and-pytest-come-from">Installation</a>.
+The same 127 comes out of an explicit <code>--fast</code> when pytest-xdist is not in
+pytest's environment; without the flag, its absence only makes the suite
+serial.</p>
+<h2 id="recap">Recap<a class="headerlink" href="#recap" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>check</code> is lint + fmt-check + type + test, in order, stopping at the
+  first failure.</li>
+<li><code>fix</code> is the pass that repairs; <code>--unsafe</code> only when you will review.</li>
+<li>Long comments and strings <code>fix</code> shortens on its own, with the AST
+  proven equal. An E501 left after it has no mechanical rewrite: <code>fix</code>
+  names the token and the action — change the code's shape.</li>
+<li><code>test</code> and <code>check</code> run the suite in parallel by default, with
+  pytest-xdist (<code>-n auto</code>, <code>-w N</code> to choose); <code>--serial</code> turns it off.
+  Without pytest-xdist the default falls back to serial with a notice,
+  and an explicit <code>--fast</code> becomes exit 127. A test that fails only in
+  parallel is checked by running it alone, with <code>--serial</code>.</li>
+<li>Exit codes are the tools'; 127 means a missing tool (or the
+  pytest-xdist an explicit <code>--fast</code> requires).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../installation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Installation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Installation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--next" aria-label="Next: Typing strictness">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Typing strictness
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Mauricio Benjamin — MIT License
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/mauriciobenjamin700/tempest-cli" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://pypi.org/project/tempest-cli/" target="_blank" rel="noopener" title="pypi.org" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.8 200.5c-7.7-30.9-22.3-54.2-53.4-54.2h-40.1v47.4c0 36.8-31.2 67.8-66.8 67.8H172.7c-29.2 0-53.4 25-53.4 54.3v101.8c0 29 25.2 46 53.4 54.3 33.8 9.9 66.3 11.7 106.8 0 26.9-7.8 53.4-23.5 53.4-54.3v-40.7H226.2v-13.6h160.2c31.1 0 42.6-21.7 53.4-54.2 11.2-33.5 10.7-65.7 0-108.6M286.2 444.7a20.4 20.4 0 1 1 0-40.7 20.4 20.4 0 1 1 0 40.7M167.8 248.1h106.8c29.7 0 53.4-24.5 53.4-54.3V91.9c0-29-24.4-50.7-53.4-55.6-35.8-5.9-74.7-5.6-106.8.1-45.2 8-53.4 24.7-53.4 55.6v40.7h106.9v13.6h-147c-31.1 0-58.3 18.7-66.8 54.2-9.8 40.7-10.2 66.1 0 108.6 7.6 31.6 25.7 54.2 56.8 54.2H101v-48.8c0-35.3 30.5-66.4 66.8-66.4m-6.6-183.4a20.4 20.4 0 1 1 0 40.8 20.4 20.4 0 1 1 0-40.8"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.action.edit", "content.code.copy", "content.tabs.link", "navigation.footer", "navigation.indexes", "navigation.sections", "navigation.tabs", "navigation.top", "navigation.tracking", "search.highlight", "search.suggest", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
