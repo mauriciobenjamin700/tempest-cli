@@ -67,7 +67,7 @@ smoke: ## Install the built wheel in a clean venv and import it
 	uv build
 	uv venv --python 3.11 /tmp/$(PACKAGE)-smoke
 	uv pip install --python /tmp/$(PACKAGE)-smoke/bin/python --quiet "$$(ls dist/*.whl)"
-	/tmp/$(PACKAGE)-smoke/bin/python -c "import sys, tempest_cli as m, tempest_cli.main; \
+	/tmp/$(PACKAGE)-smoke/bin/python -I -c "import sys, tempest_cli as m, tempest_cli.main; \
 		assert m.__version__, 'no __version__'; \
 		heavy = {'fastapi', 'sqlalchemy', 'alembic', 'starlette', 'pydantic'}; \
 		loaded = {name.split('.')[0] for name in sys.modules}; \
