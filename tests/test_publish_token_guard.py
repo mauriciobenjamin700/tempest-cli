@@ -317,3 +317,15 @@ class TestTheSmokeIsBoundToTheLock:
         publish.step_smoke(release)
         assert recorder.calls[-1].argv[1:] == ["-I", "-c", publish.SMOKE_CHECK]
         assert "site-packages" in publish.SMOKE_CHECK
+
+    def test_make_smoke_is_isolated_too(self) -> None:
+        """No ``make smoke`` line runs the venv's Python without ``-I``."""
+        makefile: str = (
+            pathlib.Path(__file__).resolve().parent.parent / "Makefile"
+        ).read_text(encoding="utf-8")
+        calls: list[str] = [
+            line for line in makefile.splitlines() if "-smoke/bin/python " in line
+        ]
+        runs: list[str] = [line for line in calls if "--python" not in line]
+        assert runs
+        assert [line for line in runs if "-smoke/bin/python -I " not in line] == []
