@@ -184,6 +184,19 @@ commands that never touch any of it.
 registers the same commands. Both stay in sync because there is now one
 implementation.
 
+## Release
+
+Releases run on the maintainer's machine; nothing depends on GitHub Actions.
+
+```bash
+make publish VERSION=X.Y.Z DRY_RUN=1   # every check and the build, no upload
+make publish VERSION=X.Y.Z             # asks for the PyPI token, or reads it from stdin
+make docs-deploy                       # builds the site and pushes it to gh-pages
+```
+
+`make publish` runs from a clean checkout of the pushed tag, `make docs-deploy`
+from a clean checkout of `origin/main`.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
